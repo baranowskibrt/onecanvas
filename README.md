@@ -14,7 +14,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2606.19253-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2606.19253)
 [![PDF](https://img.shields.io/badge/Paper-PDF-green)](https://arxiv.org/pdf/2606.19253)
 [![Video](https://img.shields.io/badge/Video-YouTube-red?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=NIaHLB9gA7s)
-[![Model](https://img.shields.io/badge/Model-Hugging%20Face-yellow?logo=huggingface&logoColor=white)](https://huggingface.co/BaranowskiBrt/OneCanvas-Qwen3-VL-8B)
+[![Model](https://img.shields.io/badge/Model-Hugging%20Face-yellow?logo=huggingface&logoColor=white)](https://huggingface.co/onecanvas)
 
 ![OneCanvas combines observations from multiple views in one panoramic representation](docs/figures/teaser.png)
 
@@ -59,7 +59,7 @@ adapter and the stage-2 QA adapter merged in, carrying the trained 3D position
 embedding. The directory is self-contained.
 
 ```bash
-hf download BaranowskiBrt/OneCanvas-Qwen3-VL-8B --local-dir OneCanvas-Qwen3-VL-8B
+hf download onecanvas/OneCanvas-Qwen3-VL-8B --local-dir OneCanvas-Qwen3-VL-8B
 ```
 
 `lineage.json` in the downloaded directory records which training checkpoints
@@ -77,14 +77,24 @@ The two training stages of the same model are on their own branches.
 | `stage2` | Stage-2 adapter, 3D position embedding, training config, stage-1 adapter in `stage1_lora/` | Evaluate the unmerged adapters |
 
 ```bash
-hf download BaranowskiBrt/OneCanvas-Qwen3-VL-8B --revision stage1 \
+hf download onecanvas/OneCanvas-Qwen3-VL-8B --revision stage1 \
   --local-dir OneCanvas-stage1
-hf download BaranowskiBrt/OneCanvas-Qwen3-VL-8B --revision stage2 \
+hf download onecanvas/OneCanvas-Qwen3-VL-8B --revision stage2 \
   --local-dir OneCanvas-stage2
 ```
 
 The stage-1 adapter applies to the **base** Qwen3-VL-8B-Instruct, not to the
 merged model above.
+
+A smaller model on Qwen3-VL-2B-Instruct, trained with the same procedure, is
+[`onecanvas/OneCanvas-Qwen3-VL-2B`](https://huggingface.co/onecanvas/OneCanvas-Qwen3-VL-2B),
+with the same three branches; its card lists the two backbone-specific settings.
+It scores 73.41 on SPBench (8B: 74.41) and fits
+smaller GPUs.
+
+```bash
+hf download onecanvas/OneCanvas-Qwen3-VL-2B --local-dir OneCanvas-Qwen3-VL-2B
+```
 
 ## Load the model and answer a question
 
