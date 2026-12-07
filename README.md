@@ -28,14 +28,15 @@ the answer in text.
 
 ## Results
 
-| Benchmark | Metric | OneCanvas-Qwen3-VL-8B |
-|---|---|---:|
-| SQA3D | EM@1 | 65.53 |
-| VSI-Bench | Mean of eight category scores | 71.16 |
-| SPBench (zero-shot) | Mean of SI and MV scores | 74.41 |
+| Benchmark | Metric | OneCanvas-Qwen3-VL-8B | OneCanvas-Qwen3-VL-2B |
+|---|---|---:|---:|
+| SQA3D | EM@1 | 65.53 | 59.76 |
+| VSI-Bench | Mean of eight category scores | 71.16 | 64.85 |
+| SPBench (zero-shot) | Mean of SI and MV scores | 74.41 | 73.41 |
 
-These are the scores of the downloadable model on the complete test sets,
-measured with the commands in [Evaluate](#evaluate). Use them to check your
+These are the scores of the downloadable models on the complete test sets,
+measured with the commands in [Evaluate](#evaluate) (for the 2B, with the two
+settings its card lists). Use them to check your
 setup. [Benchmark protocols](#benchmark-protocols) states the exact aggregation
 behind each metric, and reproducing any of them requires those settings. The
 VSI-Bench figure uses gravity-upright ARKitScenes inputs.
@@ -89,8 +90,7 @@ merged model above.
 A smaller model on Qwen3-VL-2B-Instruct, trained with the same procedure, is
 [`onecanvas/OneCanvas-Qwen3-VL-2B`](https://huggingface.co/onecanvas/OneCanvas-Qwen3-VL-2B),
 with the same three branches; its card lists the two backbone-specific settings.
-It scores 73.41 on SPBench (8B: 74.41) and fits
-smaller GPUs.
+Its scores are in [Results](#results); it fits smaller GPUs.
 
 ```bash
 hf download onecanvas/OneCanvas-Qwen3-VL-2B --local-dir OneCanvas-Qwen3-VL-2B
